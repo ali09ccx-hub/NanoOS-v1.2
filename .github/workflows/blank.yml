@@ -12,10 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Arrange files
         run: |
+          ls -la
           mkdir -p app/src/main/java/com/nanoos
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
           cp app-build.gradle.kts app/build.gradle.kts
           cp AndroidManifest.xml app/src/main/AndroidManifest.xml
-          cp MainActivity.kt ControlOverlayView.kt app/src/main/java/com/nanoos/
+          cp ./*.kt app/src/main/java/com/nanoos/
+          cp ic_launcher.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          find app -type f
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
